@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ambercity Hospice, Inc. | Feel Better, Live Brighter</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Libre Bodoni for logo, DM Sans for modern headings & body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Libre+Bodoni:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            amberbrand: '#F59A23',
+            amberhover: '#de8715',
+            softgray: '#CFCFCF',
+            darktext: '#111111',
+          },
+          fontFamily: {
+            logo: ['"Libre Bodoni"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      color: #111111;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+    }
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s ease, opacity 0.28s ease;
+      opacity: 0;
+    }
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    /* Custom subtle pill input focus */
+    .pill-input:focus {
+      outline: none;
+      border-color: #111111;
+      box-shadow: 0 0 0 2px rgba(17, 17, 17, 0.2);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amberbrand selection:text-white">
+
+  <!-- 1. STICKY HEADER -->
+  <header class="sticky top-0 z-40 bg-white border-b border-gray-100">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-24 flex items-center justify-between">
+      <!-- Left Nav (Desktop) -->
+      <nav class="hidden md:flex items-center space-x-8 text-[16px] font-normal text-darktext">
+        <a href="#services" class="hover:text-amberbrand transition-colors">Services</a>
+        <a href="#about" class="hover:text-amberbrand transition-colors">About</a>
+        <a href="#contact" class="hover:text-amberbrand transition-colors">Contact</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" aria-label="Open menu" class="md:hidden p-2 -ml-2 text-darktext hover:text-amberbrand transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <!-- Center Logo -->
+      <a href="#" class="flex items-center gap-2 group" aria-label="Ambercity Hospice, Inc. Home">
+        <!-- Inline SVG Mark: orange sun circle, pitched roof line, stylized minimalist praying angels -->
+        <svg class="w-16 h-14 sm:w-20 sm:h-16 shrink-0" viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Warm orange sun circle -->
+          <circle cx="52" cy="40" r="28" fill="#F59A23" />
+          <!-- Simple pitched roof line -->
+          <path d="M12 52L52 28L92 52" stroke="#111111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M22 47V78" stroke="#111111" stroke-width="2.5" stroke-linecap="round" />
+          <!-- Left minimalist praying angel -->
+          <path d="M36 45C36 40.5 39.5 37 43.5 37C47.5 37 50 40.5 50 44.5C50 47.5 48 50 45 50.5" fill="#FFFFFF" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+          <!-- Left wing -->
+          <path d="M38 51C32 49 27 52 26 59C29 58 32 58 34 61C31 61 29 63 29 66C33 65 36 63 39 60" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+          <!-- Left kneeling body & hands -->
+          <path d="M37 51C36 59 35 67 34 73C38 75 45 75 49 74C49 69 48 63 47 58L52 54L50 51L44 55" fill="#FFFFFF" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Right minimalist praying angel -->
+          <path d="M68 45C68 40.5 64.5 37 60.5 37C56.5 37 54 40.5 54 44.5C54 47.5 56 50 59 50.5" fill="#FFFFFF" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+          <!-- Right wing -->
+          <path d="M66 51C72 49 77 52 78 59C75 58 72 58 70 61C73 61 75 63 75 66C71 65 68 63 65 60" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+          <!-- Right kneeling body & hands -->
+          <path d="M67 51C68 59 69 67 70 73C66 75 59 75 55 74C55 69 56 63 57 58L52 54L54 51L60 55" fill="#FFFFFF" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="flex flex-col leading-none -ml-2 sm:-ml-3">
+          <span class="font-logo font-bold text-xl sm:text-2xl md:text-[27px] tracking-tight text-darktext">Ambercity</span>
+          <span class="font-logo text-[11px] sm:text-xs text-darktext mt-0.5 tracking-wide">Hospice, Inc.</span>
+        </div>
+      </a>
+
+      <!-- Right Actions -->
+      <div class="flex items-center space-x-4 sm:space-x-6">
+        <button id="cart-btn" class="flex items-center gap-1.5 text-[15px] text-darktext hover:text-amberbrand transition-colors p-2">
+          <span class="hidden sm:inline">Cart</span>
+          <svg class="w-5 h-5 sm:hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+        </button>
+        <a href="#contact" class="hidden sm:inline-flex items-center justify-center bg-amberbrand hover:bg-amberhover text-white text-[15px] font-medium px-8 py-4 transition-colors">
+          Book now
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-6 py-4 space-y-3">
+      <a href="#services" class="block py-2 text-base text-darktext hover:text-amberbrand">Services</a>
+      <a href="#about" class="block py-2 text-base text-darktext hover:text-amberbrand">About</a>
+      <a href="#contact" class="block py-2 text-base text-darktext hover:text-amberbrand">Contact</a>
+      <a href="#contact" class="block w-full text-center bg-amberbrand text-white font-medium py-3 mt-2">Book now</a>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION -->
+  <section class="bg-amberbrand">
+    <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 min-h-[540px] lg:min-h-[600px]">
+      <!-- Left Content -->
+      <div class="flex flex-col justify-center px-6 sm:px-12 lg:px-16 py-16 lg:py-20">
+        <h1 class="text-white font-medium text-5xl sm:text-6xl lg:text-[68px] leading-[1.08] tracking-tight">
+          Feel Better, Live<br class="hidden sm:block" /> Brighter
+        </h1>
+        <p class="text-white text-lg sm:text-[19px] leading-relaxed mt-7 max-w-md font-normal">
+          Personalized health tools and support—made easy for everyday life.
+        </p>
+        <div class="mt-10">
+          <a href="#services" class="inline-block bg-white hover:bg-gray-50 text-amberbrand text-[13px] font-bold tracking-[0.08em] uppercase px-10 py-4 transition-transform active:scale-[0.98]">
+            Get<br class="sm:hidden" /> Started
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Image -->
+      <div class="relative min-h-[360px] lg:min-h-full overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=1200&q=80"
+          alt="Compassionate caregiver smiling with a senior woman"
+          class="absolute inset-0 w-full h-full object-cover object-center"
+          onerror="this.src='https://placehold.co/900x700/e5e5e5/333333?text=Compassionate+Care'"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SERVICES ACCORDION SECTION -->
+  <section id="services" class="bg-softgray border-t-4 border-amberbrand py-20 lg:py-28">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <!-- Left Heading -->
+      <div class="lg:col-span-5">
+        <h2 class="text-darktext font-medium text-4xl sm:text-5xl lg:text-[54px] leading-[1.12] tracking-tight">
+          Caring Services,<br />Tailored to You
+        </h2>
+      </div>
+
+      <!-- Right Interactive Accordion -->
+      <div class="lg:col-span-7 border-t border-darktext">
+        <!-- Item 1 (Expanded by default) -->
+        <div class="accordion-item open border-b border-darktext">
+          <button type="button" class="accordion-trigger w-full flex items-center justify-between py-6 text-left group" aria-expanded="true">
+            <span class="text-darktext font-medium text-2xl sm:text-[28px] tracking-tight pr-4">Initial Health Consultation</span>
+            <span class="accordion-icon text-darktext text-3xl font-light leading-none shrink-0 w-8 text-center" aria-hidden="true">−</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p class="text-darktext text-[17px] leading-relaxed pb-7 max-w-xl">
+                A deep dive into health goals and current habits.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="accordion-item border-b border-darktext">
+          <button type="button" class="accordion-trigger w-full flex items-center justify-between py-6 text-left group" aria-expanded="false">
+            <span class="text-darktext font-medium text-2xl sm:text-[28px] tracking-tight pr-4">Care services</span>
+            <span class="accordion-icon text-darktext text-3xl font-light leading-none shrink-0 w-8 text-center" aria-hidden="true">+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p class="text-darktext text-[17px] leading-relaxed pb-7 max-w-xl">
+                Medical care, pain management, emotional, social, and spiritual support for palliative and terminally ill patients.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="accordion-item border-b border-darktext">
+          <button type="button" class="accordion-trigger w-full flex items-center justify-between py-6 text-left group" aria-expanded="false">
+            <span class="text-darktext font-medium text-2xl sm:text-[28px] tracking-tight pr-4">Family Services</span>
+            <span class="accordion-icon text-darktext text-3xl font-light leading-none shrink-0 w-8 text-center" aria-hidden="true">+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p class="text-darktext text-[17px] leading-relaxed pb-7 max-w-xl">
+                Respite care, counseling, education, and bereavement support to guide families with comfort and dignity.
+              </p>
+  <!-- 5. ABOUT / WHY WE DO WHAT WE DO & VOLUNTEER SECTION (50/50 Split) -->
+  <section id="about" class="bg-softgray">
+    <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2">
+      <!-- Left Half (50%): Why we do what we do -->
+      <div class="flex flex-col justify-between px-6 sm:px-12 lg:px-16 py-16 lg:py-24 lg:border-r border-darktext/15">
+        <div>
+          <span class="inline-block text-xs font-bold tracking-[0.12em] uppercase text-amberbrand mb-3">Our Mission</span>
+          <h2 class="font-logo text-darktext font-bold text-4xl sm:text-5xl leading-[1.12] tracking-tight">
+            Why we do what we do
+          </h2>
+          <p class="text-darktext text-[17px] leading-relaxed mt-6 max-w-lg">
+            We believe good hospice care should feel warm, personal, and deeply respectful—never overwhelming. Every day across Riverside and the Inland Empire, our team blends reliable medical expertise with heartfelt compassion to preserve dignity, ease discomfort, and support families through life's most meaningful moments.
+          </p>
+          <div class="mt-8">
+            <a href="#contact" class="inline-block bg-amberbrand hover:bg-amberhover text-white text-[13px] font-bold tracking-[0.08em] uppercase rounded-full px-9 py-4 transition-colors">
+              Learn More
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-10 aspect-[16/10] overflow-hidden rounded-2xl bg-gray-200 shadow-sm">
+          <img
+            src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=1200&q=80"
+            alt="Calm nurse reviewing care notes at a table"
+            class="w-full h-full object-cover object-top"
+            onerror="this.src='https://placehold.co/900x560/e5e5e5/333333?text=Compassionate+Care+Team'"
+          />
+        </div>
+      </div>
+
+      <!-- Right Half (50%): Volunteer with us -->
+      <div class="flex flex-col justify-between bg-[#F7F3EC] px-6 sm:px-12 lg:px-16 py-16 lg:py-24 border-t lg:border-t-0 border-darktext/15">
+        <div>
+          <span class="inline-block text-xs font-bold tracking-[0.12em] uppercase text-[#6CA600] mb-3">Community Care</span>
+          <h2 class="font-logo text-darktext font-bold text-4xl sm:text-5xl leading-[1.12] tracking-tight">
+            Volunteer with us
+          </h2>
+          <p class="text-darktext text-[17px] leading-relaxed mt-6 max-w-lg">
+            A few hours of your time can bring tremendous peace and comfort to a neighbor in need. Join our caring community of volunteers making a meaningful difference in the lives of patients and their loved ones.
+          </p>
+
+          <!-- Volunteer Opportunities -->
+          <ul class="mt-6 space-y-2.5 text-darktext text-[16px]">
+            <li class="flex items-start gap-3">
+              <span class="mt-2 h-2 w-2 rounded-full bg-amberbrand shrink-0"></span>
+              <span><strong>Companionship visits</strong> — reading, listening, and sharing warm conversation.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-2 h-2 w-2 rounded-full bg-[#6CA600] shrink-0"></span>
+              <span><strong>Family respite</strong> — giving caregivers a well-deserved break to rest and recharge.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-2 h-2 w-2 rounded-full bg-amberbrand shrink-0"></span>
+              <span><strong>Grief &amp; bereavement support</strong> — compassionate outreach to healing families.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-2 h-2 w-2 rounded-full bg-[#6CA600] shrink-0"></span>
+              <span><strong>Administrative help</strong> — supporting our Riverside office and care coordinators.</span>
+            </li>
+          </ul>
+
+          <div class="mt-9">
+            <a
+              href="#contact"
+              id="volunteer-cta-btn"
+              class="inline-block bg-[#6CA600] hover:bg-[#5b8c00] text-white text-[13px] font-bold tracking-[0.08em] uppercase rounded-full px-10 py-4 transition-transform active:scale-[0.98] shadow-sm"
+            >
+              Volunteer Today
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-10 aspect-[16/10] overflow-hidden rounded-2xl bg-gray-200 shadow-sm">
+          <img
+            src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1000&q=80"
+            alt="Caring community volunteer helping in a bright home"
+            class="w-full h-full object-cover object-center"
+            onerror="this.src='https://placehold.co/900x560/e5e5e5/333333?text=Volunteer+With+Us'"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CONTACT FORM SECTION -->
+  <section id="contact" class="bg-amberbrand py-20 lg:py-24">
+    <div class="max-w-2xl mx-auto px-6 sm:px-8">
+      <div class="text-center">
+        <h2 class="text-white font-medium text-4xl sm:text-5xl lg:text-[54px] tracking-tight">
+          Have Questions?
+        </h2>
+        <p class="text-white text-[17px] mt-4">
+          Send us a note and let's figure things out together.
+        </p>
+      </div>
+
+      <!-- Confirmation Banner (hidden initially) -->
+      <div id="form-success" class="hidden mt-8 bg-white text-darktext px-6 py-4 rounded-xl shadow-sm text-center">
+        <p class="font-semibold text-lg text-amberbrand">Thank you for reaching out!</p>
+        <p class="text-sm text-gray-700 mt-1">We've received your message and a caring member of our Ambercity Hospice team will respond shortly.</p>
+      </div>
+
+      <form id="contact-form" class="mt-10 space-y-6" novalidate>
+        <div>
+          <span class="block text-darktext text-[15px] font-medium mb-2">Name</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="first-name" class="block text-darktext text-[13px] mb-1.5">First Name <span class="text-darktext/75">(required)</span></label>
+              <input
+                id="first-name"
+                name="firstName"
+                type="text"
+                required
+                class="pill-input w-full bg-transparent border border-darktext rounded-full px-5 py-3 text-darktext placeholder-darktext/50 transition"
+              />
+            </div>
+            <div>
+              <label for="last-name" class="block text-darktext text-[13px] mb-1.5">Last Name <span class="text-darktext/75">(required)</span></label>
+              <input
+                id="last-name"
+                name="lastName"
+                type="text"
+                required
+                class="pill-input w-full bg-transparent border border-darktext rounded-full px-5 py-3 text-darktext placeholder-darktext/50 transition"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label for="email" class="block text-darktext text-[15px] font-medium mb-1.5">Email <span class="text-darktext/75 font-normal text-[13px]">(required)</span></label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            required
+            class="pill-input w-full bg-transparent border border-darktext rounded-full px-5 py-3 text-darktext placeholder-darktext/50 transition"
+          />
+        </div>
+
+        <div>
+          <label for="message" class="block text-darktext text-[15px] font-medium mb-1.5">Message <span class="text-darktext/75 font-normal text-[13px]">(required)</span></label>
+          <textarea
+            id="message"
+            name="message"
+            rows="4"
+            required
+            class="pill-input w-full bg-transparent border border-darktext rounded-3xl px-5 py-4 text-darktext placeholder-darktext/50 resize-y transition"
+          ></textarea>
+        </div>
+
+        <p id="form-error" class="hidden text-center text-white bg-darktext/80 px-4 py-2 rounded-lg text-sm">
+          Please fill out all required fields with a valid email address.
+        </p>
+
+        <div class="pt-3 text-center">
+          <button
+            type="submit"
+            class="bg-white hover:bg-gray-50 text-amberbrand text-[13px] font-bold tracking-[0.08em] uppercase px-14 py-4 transition-transform active:scale-[0.98]"
+          >
+            Send
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 7. FOOTER -->
+  <footer class="bg-softgray py-16 lg:py-20">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-16 grid grid-cols-1 md:grid-cols-12 gap-10">
+      <!-- Column 1 -->
+      <div class="md:col-span-6">
+        <h3 class="text-amberbrand font-medium text-2xl sm:text-[26px] mb-5">Ambercity Hospice inc,</h3>
+        <div class="text-darktext text-[16px] leading-relaxed space-y-1">
+          <p>3590 Central Ave, Ste 207, Riverside, CA 92506</p>
+          <p class="pt-3"><a href="mailto:Ambercityhospice@yahoo.com" class="hover:text-amberbrand transition-colors">Ambercityhospice@yahoo.com</a></p>
+          <p><a href="tel:9516868100" class="hover:text-amberbrand transition-colors">(951)686-8100</a></p>
+        </div>
+      </div>
+
+      <!-- Column 2 -->
+      <div class="md:col-span-3">
+        <h3 class="text-amberbrand font-medium text-2xl sm:text-[26px] mb-5">Hours</h3>
+        <div class="text-darktext text-[16px] leading-relaxed">
+          <p>Monday – Friday</p>
+          <p>9 AM – 5:30 PM</p>
+          <p class="mt-4">CLOSED</p>
+          <p>Saturday - Sunday</p>
+        </div>
+      </div>
+
+      <!-- Column 3 -->
+      <div class="md:col-span-3">
+        <h3 class="text-amberbrand font-medium text-2xl sm:text-[26px] mb-5">Follow</h3>
+        <div class="flex flex-col space-y-1.5 text-[16px]">
+          <a href="#follow-instagram" class="text-amberbrand underline underline-offset-4 hover:text-amberhover w-fit">Instagram</a>
+          <a href="#follow-twitter" class="text-amberbrand underline underline-offset-4 hover:text-amberhover w-fit">Twitter</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Simple Empty Cart Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <div id="cart-backdrop" class="absolute inset-0 bg-black/40 backdrop-blur-[1px]"></div>
+    <aside class="absolute right-0 top-0 h-full w-full max-w-sm bg-white shadow-2xl flex flex-col justify-between p-6">
+      <div>
+        <div class="flex items-center justify-between border-b border-gray-200 pb-4">
+          <h2 id="cart-title" class="text-xl font-medium text-darktext">Your Cart</h2>
+          <button id="cart-close" aria-label="Close cart" class="p-2 text-gray-500 hover:text-darktext text-2xl leading-none">&times;</button>
+        </div>
+        <div class="py-16 text-center">
+          <p class="text-gray-600 text-[16px]">You have nothing in your shopping cart.</p>
+          <a href="#services" id="cart-continue" class="inline-block mt-6 bg-amberbrand hover:bg-amberhover text-white text-xs font-bold tracking-[0.08em] uppercase px-7 py-3.5 transition-colors">
+            Explore Services
+          </a>
+        </div>
+      </div>
+      <div class="border-t border-gray-200 pt-4 text-xs text-gray-500 text-center">
+        Need immediate assistance? Call (951) 686-8100.
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Interactive Services Accordion
+    const accordionItems = document.querySelectorAll('.accordion-item');
+    accordionItems.forEach(item => {
+      const trigger = item.querySelector('.accordion-trigger');
+      const icon = item.querySelector('.accordion-icon');
+
+      trigger.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+
+        // Close all items
+        accordionItems.forEach(other => {
+          other.classList.remove('open');
+          other.querySelector('.accordion-trigger').setAttribute('aria-expanded', 'false');
+          other.querySelector('.accordion-icon').textContent = '+';
+        });
+
+        // Toggle current item if it was closed
+        if (!isOpen) {
+          item.classList.add('open');
+          trigger.setAttribute('aria-expanded', 'true');
+          icon.textContent = '−';
+        }
+      });
+    });
+
+    // Cart Drawer Toggle
+    const cartBtn = document.getElementById('cart-btn');
+    const cartDrawer = document.getElementById('cart-drawer');
+    const cartClose = document.getElementById('cart-close');
+    const cartBackdrop = document.getElementById('cart-backdrop');
+    const cartContinue = document.getElementById('cart-continue');
+
+    const openCart = () => cartDrawer.classList.remove('hidden');
+    const closeCart = () => cartDrawer.classList.add('hidden');
+
+    cartBtn.addEventListener('click', openCart);
+    cartClose.addEventListener('click', closeCart);
+    cartBackdrop.addEventListener('click', closeCart);
+    cartContinue.addEventListener('click', closeCart);
+
+    // Contact Form Submission (No reload)
+    const contactForm = document.getElementById('contact-form');
+    const formSuccess = document.getElementById('form-success');
+    const formError = document.getElementById('form-error');
+
+    // Pre-fill message when clicking "Volunteer Today"
+    const volunteerCtaBtn = document.getElementById('volunteer-cta-btn');
+    const messageInput = document.getElementById('message');
+    if (volunteerCtaBtn && messageInput) {
+      volunteerCtaBtn.addEventListener('click', () => {
+        if (!messageInput.value.trim()) {
+          messageInput.value = 'Volunteer Inquiry: I would love to learn more about volunteering with Ambercity Hospice.';
+        }
+        setTimeout(() => {
+          document.getElementById('first-name')?.focus();
+        }, 450);
+      });
+    }
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const firstName = document.getElementById('first-name').value.trim();
+      const lastName = document.getElementById('last-name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+      if (!firstName || !lastName || !emailValid || !message) {
+        formError.classList.remove('hidden');
+        formSuccess.classList.add('hidden');
+        return;
+      }
+
+      formError.classList.add('hidden');
+      formSuccess.classList.remove('hidden');
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
